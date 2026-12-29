@@ -9,6 +9,12 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-29
+
+### Changed
+
+- **Breaking:** requires `jsonwebtoken` 12 (was 11), whose `Algorithm`, `Header`, `Validation`, `EncodingKey` and `DecodingKey` this crate re-exports. `JwtConfig::encoding_key` and `decoding_key` now return `JwtError::ConfigError` for an empty HMAC secret, which jsonwebtoken 12 rejects; `JwtConfig::new` already refused secrets shorter than 32 bytes. jsonwebtoken 12 also rejects tokens with unknown critical (`crit`) header extensions.
+
 ## [0.7.0] - 2026-12-04
 
 ### Changed
